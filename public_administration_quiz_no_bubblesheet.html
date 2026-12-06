@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة الإدارة العامة التفاعلية — بدون بابل شيت</title>
+  <style>
+    :root {
+      --bg-dark: #090e1a;
+      --bg-card: #121b2e;
+      --bg-card-hover: #18233c;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.35);
+      --gold: #f59e0b;
+      --gold-glow: rgba(245, 158, 11, 0.3);
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 50px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .header {
+      background: rgba(18, 27, 46, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      color: #fff;
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border);
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: transparent;
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090e1a;
+      border-color: transparent;
+      box-shadow: 0 6px 18px var(--gold-glow);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent;
+    }
+
+    /* Stats & Progress Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--gold);
+    }
+
+    .stat-val.score-val {
+      color: #60a5fa;
+    }
+
+    .stat-val.timer-val.danger {
+      color: var(--danger);
+      animation: pulse 0.9s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .progress-wrap {
+      background: rgba(255, 255, 255, 0.08);
+      height: 9px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    /* Main Stage Card */
+    .stage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .lifelines {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lifeline-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+
+    .question-text {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .hint-box {
+      display: none;
+      background: rgba(245, 158, 11, 0.12);
+      border-right: 4px solid var(--gold);
+      color: #fde68a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #172238;
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+      color: var(--text);
+      font-size: 1.02rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #1f2e4c;
+      border-color: var(--primary);
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.22;
+      text-decoration: line-through;
+      pointer-events: none;
+    }
+
+    .option-btn.selected {
+      background: rgba(59, 130, 246, 0.25);
+      border-color: var(--primary);
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--success);
+      color: #a7f3d0;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+    }
+
+    .feedback-box.bad {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Question Navigator Grid */
+    .navigator-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .navigator-title {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .q-dots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 7px;
+    }
+
+    .q-dot {
+      padding: 7px 0;
+      text-align: center;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #172238;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+
+    .q-dot.active {
+      border-color: var(--gold);
+      color: #fff;
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    .q-dot.ans-correct {
+      background: rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+    }
+
+    .q-dot.ans-wrong {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+    }
+
+    .q-dot.ans-picked {
+      background: rgba(59, 130, 246, 0.28);
+      color: #93c5fd;
+    }
+
+    /* Result Screen */
+    .result-card {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .result-score {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin: 10px 0;
+    }
+
+    .review-list {
+      text-align: right;
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-item {
+      background: #172238;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-right: 4px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .review-item.is-ok {
+      border-right-color: var(--success);
+    }
+
+    .review-item.is-bad {
+      border-right-color: var(--danger);
+    }
+
+    /* Code Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 99;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 780px;
+      width: 100%;
+      padding: 22px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    textarea.code-area {
+      width: 100%;
+      height: 320px;
+      background: #060a13;
+      color: #a7f3d0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.82rem;
+      direction: ltr;
+      text-align: left;
+      resize: vertical;
+    }
+
+    @media (max-width: 600px) {
+      .question-text { font-size: 1.08rem; }
+      .option-btn { font-size: 0.95rem; padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <h1>🏆 مسابقة الإدارة العامة</h1>
+        <p>بنك أسئلة تفاعلي (38 سؤالاً) — نظام المسابقات الذكية</p>
+      </div>
+      <div class="top-actions">
+        <button id="toggleModeBtn" class="btn-primary">وضع: مراجعة فورية</button>
+        <button id="soundToggleBtn">🔊 الصوت: يعمل</button>
+        <button id="codeModalBtn" class="btn-gold">📋 نسخ كود HTML</button>
+        <button id="restartBtn">🔄 إعادة المسابقة</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">السؤال الحالي</div>
+        <div id="qCounter" class="stat-val">1 / 38</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">النقاط</div>
+        <div id="scoreVal" class="stat-val score-val">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">سلسلة الإجابات</div>
+        <div id="streakVal" class="stat-val">0 🔥</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">المؤقت</div>
+        <div id="timerVal" class="stat-val timer-val">30s</div>
+      </div>
+    </section>
+
+    <div class="progress-wrap">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <main id="quizStage" class="stage-card">
+      <div class="q-meta">
+        <span id="qBadge" class="badge">المحور الأول: مفاهيم الإدارة العامة</span>
+        <div class="lifelines">
+          <button id="fiftyBtn" class="lifeline-btn">✂️ حذف إجابتين (50:50)</button>
+          <button id="hintBtn" class="lifeline-btn">💡 تلميح</button>
+        </div>
+      </div>
+
+      <div id="questionText" class="question-text"></div>
+      <div id="hintBox" class="hint-box"></div>
+      <div id="optionsGrid" class="options-grid"></div>
+      <div id="feedbackBox" class="feedback-box"></div>
+
+      <div class="nav-bar">
+        <button id="prevBtn">⬅️ السابق</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="finishBtn" class="btn-success">🏁 إنهاء وعرض النتيجة</button>
+          <button id="nextBtn" class="btn-primary">التالي ➡️</button>
+        </div>
+      </div>
+    </main>
+
+    <section id="resultCard" class="result-card">
+      <h2>🎉 انتهت المسابقة!</h2>
+      <div id="finalScoreText" class="result-score">0 / 380</div>
+      <p id="finalStatsText" style="color: var(--text-muted); margin-bottom: 16px;"></p>
+      <button id="playAgainBtn" class="btn-gold">🔁 ابدأ من جديد</button>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <section id="navigatorSection" class="navigator-card">
+      <div class="navigator-title">التنقل السريع بين الأسئلة (38 سؤالاً)</div>
+      <div id="qDots" class="q-dots"></div>
+    </section>
+  </div>
+
+  <!-- Modal for exporting pure HTML code -->
+  <div id="codeModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>كود HTML الكامل للمسابقة (جاهز للنسخ أو الرفع على Netlify Drop / CodePen)</h3>
+        <button id="closeModalBtn">✖ إغلاق</button>
+      </div>
+      <textarea id="codeTextarea" class="code-area" readonly></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button id="copyCodeBtn" class="btn-success">نسخ الكود بالكامل</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { id: 1, topic: "مفاهيم الإدارة العامة", q: "يقصد بـ ........... ممارسة جميع الوظائف الإدارية من تخطيط وتنظيم وتوجيه ورقابة في الجهاز التنفيذي للدولة.", opts: ["أ- الإدارة", "ب- الإدارة العامة", "ج- الرقابة", "د- التنظيم", "هـ- التمويل"], ans: 1, hint: "يرتبط المصطلح مباشرة بالجهاز التنفيذي للدولة." },
+      { id: 2, topic: "أهمية الإدارة العامة", q: "من العوامل التي ساهمت في زيادة الأهمية بالنسبة للإدارة العامة حيث كانت تهتم في الماضي البعيد على وظائف الدولة الحارسة ثم تطورت واشتملت على خدمات أكثر مثل (الإسكان والصحة والتعليم):", opts: ["أ- اتساع دور الدولة", "ب- التقدم التكنولوجي", "ج- العوامل المرتبطة بالبيئة العامة", "د- انتشار الأمراض الوظيفية في المنظمات الحكومية", "هـ- المشكلات التي تعاني منها غالبية الدول في العصر الحديث"], ans: 0, hint: "الانتقال من الدولة الحارسة إلى تقديم خدمات متعددة للمجتمع." },
+      { id: 3, topic: "أهمية الإدارة العامة", q: "من العوامل التي ساهمت في زيادة الأهمية بالنسبة للإدارة العامة حيث زادت أهمية إصدار قرارات تنظم استخدام هذه الاختراعات مثل (اختراع السيارة) يتطلب إنشاء إدارات للمرور وإصدار تراخيص للقيادة:", opts: ["أ- اتساع دور الدولة", "ب- التقدم التكنولوجي", "ج- العوامل المرتبطة بالبيئة العامة", "د- انتشار الأمراض الوظيفية في المنظمات الحكومية", "هـ- المشكلات التي تعاني منها غالبية الدول في العصر الحديث"], ans: 1, hint: "الاختراعات والتقنيات الحديثة مثل السيارات وتنظيم استخدامها." },
+      { id: 4, topic: "أهمية الإدارة العامة", q: "من العوامل التي ساهمت في زيادة الأهمية بالنسبة للإدارة العامة ظهور العديد من التعقيدات الإدارية وظهور الفساد الإداري والرشوة والمحسوبية:", opts: ["أ- اتساع دور الدولة", "ب- التقدم التكنولوجي", "ج- العوامل المرتبطة بالبيئة العامة", "د- انتشار الأمراض الوظيفية في المنظمات الحكومية", "هـ- المشكلات التي تعاني منها غالبية الدول في العصر الحديث"], ans: 3, hint: "الفساد الإداري والرشوة والمحسوبية والتعقيدات التنظيمية." },
+      { id: 5, topic: "الإدارة العامة وإدارة الأعمال", q: "تهدف منظمات الإدارة العامة إلى تحقيق ........... دون السعي إلى تحقيق الربح بينما تهدف منظمات الأعمال إلى ...........", opts: ["أ- المصالح الذاتية - الصالح العام", "ب- المصالح الذاتية - تحقيق الربح", "ج- تحقيق الربح - المصالح الشخصية", "د- الصالح العام - تحقيق الربح", "هـ- ( ب ، ج )"], ans: 3, hint: "القطاع العام يركز على المصلحة العامة، بينما قطاع الأعمال يهدف للربح." },
+      { id: 6, topic: "الإدارة العامة وإدارة الأعمال", q: "من الافتراضات التي تعمل المنظمات العامة في ظلها:", opts: ["أ- أن للحكومة جماهيرها المتعددة", "ب- تحقيق مصالح ورفاهية المجتمع", "ج- تعمل في ظل المنافسة", "د- تعمل في ظل ظروف احتكارية", "هـ- ( أ ، ب ، د )"], ans: 4, hint: "العبارات (أ) و(ب) و(د) صحيحة معاً." },
+      { id: 7, topic: "الإدارة العامة وإدارة الأعمال", q: "تهتم إدارة الأعمال بمدى زمني ........... بينما اهتمام الإدارة العامة ...........", opts: ["أ- قصير نسبياً - طويل نسبياً", "ب- طويل نسبياً - قصير نسبياً", "ج- طويل نسبياً - متوسط", "د- متوسط - طويل نسبياً", "هـ- ( ج ، د )"], ans: 0, hint: "إدارة الأعمال تميل للنتائج والمدى الأقصر نسبياً مقارنة بالسياسات العامة طويلة المدى." },
+      { id: 8, topic: "الإدارة العامة وإدارة الأعمال", q: "تتميز المنظمات العامة ........... بينما تتصف معظم منظمات الأعمال ........... مقارنة بالمنظمات العامة.", opts: ["أ- بكبر حجمها - بصغر الحجم", "ب- بصغر الحجم - بكبر حجمها", "ج- بكبر حجمها - ضخامتها", "د- ببساطتها - بكبر حجمها", "هـ- ( ج ، د )"], ans: 0, hint: "المنظمات العامة غالباً أضخم وأكبر حجماً مقارنة بغالبية منظمات الأعمال." },
+      { id: 9, topic: "الإدارة: علم وفن", q: "يقصد بـ ........... حيث تمثل جوانب المعرفة والمبادئ والقوانين التي تفسر ظاهرة معينة وهي أقرب إلى العلوم الإنسانية.", opts: ["أ- الإدارة العامة", "ب- إدارة الأعمال", "ج- الإدارة (فن)", "د- الإدارة الاستراتيجية", "هـ- الإدارة (علم)"], ans: 4, hint: "مبادئ وقوانين ومعرفة منظمة تفسر الظواهر." },
+      { id: 10, topic: "الإدارة: علم وفن", q: "يقصد بـ ........... هي تلك المهارة الشخصية والقدرة الذاتية في ممارسة الأعمال الإدارية والتركيز على الموهبة الفردية للإنسان.", opts: ["أ- الإدارة العامة", "ب- إدارة الأعمال", "ج- الإدارة (فن)", "د- الإدارة الاستراتيجية", "هـ- الإدارة (علم)"], ans: 2, hint: "يرتبط بالمهارة الشخصية والموهبة الفردية في التطبيق." },
+      { id: 11, topic: "مبادئ الإدارة العامة", q: "وفقاً لهذا المبدأ يعني أن جميع العاملين في مجال الإدارة العامة مسئولين أمام القيادة السياسية والسلطة التشريعية:", opts: ["أ- مبدأ المسئولية العامة", "ب- مبدأ خضوع المصالح الشخصية للصالح العام", "ج- مبدأ الاقتصادية في الأداء", "د- مبدأ التخصص وتقسيم العمل", "هـ- مبدأ خدمة المواطنين"], ans: 0, hint: "المساءلة أمام القيادة السياسية والسلطة التشريعية." },
+      { id: 12, topic: "مبادئ الإدارة العامة", q: "وفقاً لمبادئ الإدارة العامة يدور هذا المبدأ حول تقديم الخدمات العامة بأعلى درجة من الكفاءة في ضوء حاجات ورغبات المواطنين:", opts: ["أ- مبدأ المسئولية العامة", "ب- مبدأ خضوع المصالح الشخصية للصالح العام", "ج- مبدأ الاقتصادية في الأداء", "د- مبدأ التخصص وتقسيم العمل", "هـ- مبدأ خدمة المواطنين"], ans: 4, hint: "تلبية احتياجات ورغبات المواطنين بكفاءة عالية." },
+      { id: 13, topic: "مبادئ الإدارة العامة", q: "وفقاً لمبادئ الإدارة العامة يعني ........... أن فاعلية الإدارة العامة ترتبط بقدرة هذه الأجهزة على ترشيد النفقات العامة.", opts: ["أ- مبدأ المسئولية العامة", "ب- مبدأ خضوع المصالح الشخصية للصالح العام", "ج- مبدأ الاقتصادية في الأداء", "د- مبدأ التخصص وتقسيم العمل", "هـ- مبدأ خدمة المواطنين"], ans: 2, hint: "يرتبط مباشرة بترشيد النفقات العامة." },
+      { id: 14, topic: "وظيفة التخطيط", q: "يقصد بـ ........... هو عملية التنبؤ بالمستقبل وإعداد التدابير اللازمة لمواجهة هذا المستقبل بخطوات منظمة لتحقيق أهداف محددة.", opts: ["أ- الإدارة", "ب- الإدارة العامة", "ج- الرقابة", "د- التنظيم", "هـ- التخطيط"], ans: 4, hint: "التنبؤ بالمستقبل وإعداد التدابير والخطط لتحقيق الأهداف." },
+      { id: 15, topic: "أنواع التخطيط", q: "يمكن تقسيم التخطيط من حيث ........... إلى ثلاثة أنواع وهي التخطيط القومي والإقليمي والمحلي.", opts: ["أ- المدى الزمني", "ب- النطاق المكاني", "ج- الهدف", "د- درجة المركزية", "هـ- درجة أهمية الخطة"], ans: 1, hint: "قومي، إقليمي، ومحلي = توزيع جغرافي ومكاني." },
+      { id: 16, topic: "أنواع التخطيط", q: "يمكن تقسيم التخطيط من حيث ........... إلى ثلاثة أنواع وهي التخطيط طويل الأجل ومتوسط الأجل وقصير الأجل.", opts: ["أ- المدى الزمني", "ب- النطاق المكاني", "ج- الهدف", "د- درجة المركزية", "هـ- درجة أهمية الخطة"], ans: 0, hint: "طويل، متوسط، وقصير الأجل = فترات زمنية." },
+      { id: 17, topic: "أنواع التخطيط", q: "يمكن تقسيم التخطيط من حيث ........... إلى ثلاثة أنواع وهي التخطيط الإداري والعمراني والاجتماعي.", opts: ["أ- المدى الزمني", "ب- النطاق المكاني", "ج- الهدف", "د- درجة المركزية", "هـ- درجة أهمية الخطة"], ans: 2, hint: "إداري، عمراني، واجتماعي = مجالات وأهداف نوعية." },
+      { id: 18, topic: "أنواع التخطيط", q: "يمكن تقسيم التخطيط في الإدارة العامة من حيث ........... إلى ثلاثة أنواع وهي التخطيط الاستراتيجي والتكتيكي والتنفيذي.", opts: ["أ- المدى الزمني", "ب- النطاق المكاني", "ج- الهدف", "د- درجة المركزية", "هـ- درجة أهمية الخطة"], ans: 4, hint: "استراتيجي، تكتيكي، وتنفيذي = مستويات وأهمية الخطط." },
+      { id: 19, topic: "مراحل التخطيط", q: "يعتبر ........... آخر مرحلة من مراحل التخطيط في الإدارة العامة.", opts: ["أ- تحديد الهدف", "ب- جمع البيانات والمعلومات", "ج- تحديد البدائل", "د- الاعتماد", "هـ- الاختيار والمتابعة"], ans: 4, hint: "المرحلة الختامية بعد وضع الخطة واختيار البديل المناسب." },
+      { id: 20, topic: "وظيفة التنظيم", q: "يقصد بـ ........... هو عملية إدارية مستمرة تهدف إلى تنسيق الجهود الجماعية من خلال إطار رسمي لتحقيق الأهداف المخططة.", opts: ["أ- الإدارة", "ب- الإدارة العامة", "ج- الرقابة", "د- التنظيم", "هـ- التخطيط"], ans: 3, hint: "إطار رسمي وتنسيق جهود جماعية." },
+      { id: 21, topic: "مبادئ التنظيم", q: "يقصد بـ ........... أن يتلقى المرؤوس الأوامر والتعليمات من رئيس واحد فقط.", opts: ["أ- مبدأ مرونة التنظيم", "ب- مبدأ التخصص وتقسيم العمل", "ج- مبدأ وحدة القيادة", "د- مبدأ نطاق الإشراف", "هـ- مبدأ تفويض السلطة"], ans: 2, hint: "رئيس واحد فقط لكل مرؤوس." },
+      { id: 22, topic: "مبادئ التنظيم", q: "يقصد بـ ........... عدد المرؤوسين الذين يشرف عليهم بفعالية رئيس واحد.", opts: ["أ- مبدأ مرونة التنظيم", "ب- مبدأ التخصص وتقسيم العمل", "ج- مبدأ وحدة القيادة", "د- مبدأ نطاق الإشراف", "هـ- مبدأ تفويض السلطة"], ans: 3, hint: "عدد المرؤوسين تحت إشراف مباشر لرئيس واحد." },
+      { id: 23, topic: "وظيفة الرقابة", q: "يقصد بـ ........... ذلك النشاط الذي تمارسه الإدارة في المنظمة للتأكد من أن العمل يسير وفقاً للخطط الموضوعة والكشف عن الأخطاء والانحرافات والعمل على إصلاحها حتى يمكن تحقيق الأهداف المنشودة.", opts: ["أ- الإدارة", "ب- الإدارة العامة", "ج- الرقابة", "د- التنظيم", "هـ- التخطيط"], ans: 2, hint: "متابعة الأداء واكتشاف الانحرافات وتصحيحها." },
+      { id: 24, topic: "أنواع الرقابة", q: "يمكن تقسيم أنواع الرقابة في الإدارة العامة من حيث ........... إلى رقابة علاجية ورقابة وقائية.", opts: ["أ- المدى الزمني", "ب- مراحل التنفيذ", "ج- الهدف", "د- درجة المركزية", "هـ- أسلوب أداء الرقابة"], ans: 2, hint: "وقاية قبل وقوع الخطأ أو علاج بعد حدوثه = هدف الرقابة." },
+      { id: 25, topic: "أنواع الرقابة", q: "يمكن تقسيم أنواع الرقابة في الإدارة العامة من حيث ........... إلى رقابة شكلية وموضوعية.", opts: ["أ- المدى الزمني", "ب- مراحل التنفيذ", "ج- الهدف", "د- درجة المركزية", "هـ- أسلوب أداء الرقابة"], ans: 4, hint: "شكلية أو موضوعية = أسلوب أداء الرقابة." },
+      { id: 26, topic: "أنواع الرقابة", q: "يمكن تقسيم أنواع الرقابة في الإدارة العامة من حيث ........... إلى رقابة مرحلية ورقابة على نتائج الأعمال.", opts: ["أ- المدى الزمني", "ب- مراحل التنفيذ", "ج- الهدف", "د- درجة المركزية", "هـ- أسلوب أداء الرقابة"], ans: 1, hint: "أثناء المراحل أو بعد النتائج = مراحل التنفيذ." },
+      { id: 27, topic: "المنظمات الحكومية", q: "أشكال المنظمات الحكومية هي:", opts: ["أ- وزارات ومكاتب وزراء الدولة", "ب- الهيئات العامة الاقتصادية وغير الاقتصادية", "ج- المصالح الحكومية", "د- مديريات سيادية ومديريات خدمات وشركات قطاع الأعمال العام", "هـ- ( أ ، ب ، ج ، د )"], ans: 4, hint: "جميع الأشكال المذكورة من أ إلى د." },
+      { id: 28, topic: "موازنات المصالح", q: "تنقسم المصالح من حيث موازناتها إلى:", opts: ["أ- مصالح لها فروع في الموازنة العامة للدولة", "ب- مصالح لها فصول في الموازنة العامة للدولة", "ج- مصالح ليس لها فروع أو فصول في الموازنة العامة للدولة", "د- ( أ ، ب ، ج )", "هـ- لا ( أ ، ب ، ج )"], ans: 3, hint: "تشمل الحالات الثلاث (أ ، ب ، ج) معاً." },
+      { id: 29, topic: "المشكلات والتنمية الإدارية", q: "يقصد بـ ........... هي عدم قدرة الأجهزة الإدارية وتخلفها عن القيام بدورها في تحديد الأهداف المطلوبة سواء في النواحي الاقتصادية أو الاجتماعية.", opts: ["أ- المشكلة الإدارية", "ب- التنمية الإدارية", "ج- الإصلاح الإداري", "د- الثورة الإدارية", "هـ- الإدارة العامة"], ans: 0, hint: "عجز الأجهزة عن تحديد الأهداف الاقتصادية والاجتماعية." },
+      { id: 30, topic: "المشكلات والتنمية الإدارية", q: "يقصد بـ ........... هو عدم القدرة على التغيير السريع في أجهزة الدولة أي ضعف الأجهزة الحكومية في توجيه أهداف وسياسات الدولة ووضعها موضع التنفيذ الفعلي.", opts: ["أ- الإصلاح الإداري", "ب- التنمية الإدارية", "ج- التخلف الإداري", "د- الثورة الإدارية", "هـ- الإدارة العامة"], ans: 2, hint: "ضعف القدرة على التغيير السريع والتنفيذ الفعلي." },
+      { id: 31, topic: "مظاهر التخلف الإداري", q: "تتمثل مظاهر التخلف الإداري في:", opts: ["أ- تضخم الجهاز الإداري", "ب- الروتين", "ج- تعدد المستويات التنظيمية", "د- المركزية الشديدة", "هـ- ( أ ، ب ، ج ، د )"], ans: 4, hint: "الروتين وتضخم الجهاز وتعدد المستويات والمركزية الشديدة جميعاً." },
+      { id: 32, topic: "الإصلاح والتنمية والثورة الإدارية", q: "يقصد بـ ........... هي إحداث تغييرات جذرية في الأوضاع القائمة للهياكل التنظيمية وإعادة خلق نظام للإدارة العامة وتجديده.", opts: ["أ- الإصلاح الإداري", "ب- الفساد الإداري", "ج- التخلف الإداري", "د- الثورة الإدارية", "هـ- الإدارة العامة"], ans: 3, hint: "تغييرات جذرية وإعادة خلق نظام جديد بالكامل." },
+      { id: 33, topic: "الإصلاح والتنمية والثورة الإدارية", q: "يقصد بـ ........... هو إدخال تحولات إدارية على الأجهزة الحكومية أو عملية ترميم للأجهزة الإدارية.", opts: ["أ- الإصلاح الإداري", "ب- الفساد الإداري", "ج- التخلف الإداري", "د- الثورة الإدارية", "هـ- الإدارة العامة"], ans: 0, hint: "تحولات أو ترميم داخل الأجهزة القائمة." },
+      { id: 34, topic: "الإصلاح والتنمية والثورة الإدارية", q: "يتسم ........... بأنه يعتمد على أي تغيرات تحدث في الأجهزة الإدارية ومفروض على الأجهزة من السلطات العليا للدولة ولا يتصف بالاستمرارية.", opts: ["أ- الإصلاح الإداري", "ب- الفساد الإداري", "ج- التخلف الإداري", "د- الثورة الإدارية", "هـ- الإدارة العامة"], ans: 0, hint: "مفروض من السلطات العليا ولا يتصف بالاستمرارية الدائمة." },
+      { id: 35, topic: "الإصلاح والتنمية والثورة الإدارية", q: "تعتبر ........... أكبر وأعم وأشمل من الإصلاح الإداري.", opts: ["أ- المشكلة الإدارية", "ب- الفساد الإداري", "ج- التخلف الإداري", "د- الثورة الإدارية", "هـ- الإدارة العامة"], ans: 3, hint: "إعادة هيكلة جذرية أوسع مدى من مجرد الإصلاح." },
+      { id: 36, topic: "الإصلاح والتنمية والثورة الإدارية", q: "تعتبر ........... عملية مستمرة وهي عبارة عن الجهود التي تبذلها الدولة في معالجة المشكلات الإدارية.", opts: ["أ- الفساد الإداري", "ب- التنمية الإدارية", "ج- التخلف الإداري", "د- المشكلة الإدارية", "هـ- الإدارة العامة"], ans: 1, hint: "عملية مستمرة لمعالجة المشكلات الإدارية." },
+      { id: 37, topic: "الإصلاح والتنمية والثورة الإدارية", q: "يقصد بـ ........... هي التطوير الشامل للجهاز الإداري للدولة وزيادة قدراته الإدارية وتمكينه من القيام بوظائف الدولة وتحقيق التنمية الاقتصادية بالكفاءة والفعالية المطلوبة.", opts: ["أ- الفساد الإداري", "ب- التنمية الإدارية", "ج- التخلف الإداري", "د- المشكلة الإدارية", "هـ- الإدارة العامة"], ans: 1, hint: "تطوير شامل وزيادة قدرات الجهاز الإداري لتحقيق التنمية." },
+      { id: 38, topic: "أبعاد المشكلة الإدارية", q: "تكمن أبعاد المشكلة الإدارية في:", opts: ["أ- الضعف الإداري", "ب- التخلف الشديد في مستوى أداء الخدمات العامة", "ج- البطء والتكرار والازدواجية في الأداء", "د- لا ( أ ، ب ، ج )", "هـ- ( أ ، ب ، ج )"], ans: 4, hint: "تشمل الأبعاد الثلاثة (أ ، ب ، ج) معاً." }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let instantFeedback = true;
+    let soundEnabled = true;
+    let timeLeft = 30;
+    let timerId = null;
+
+    // Track per-question state
+    const state = QUESTIONS.map(() => ({
+      selected: null,
+      eliminated: [],
+      hintUsed: false,
+      fiftyUsed: false,
+      pointsEarned: 0
+    }));
+
+    // Web Audio API Sound Effects
+    let audioCtx = null;
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.28);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {}
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timeLeft = 30;
+      updateTimerUI();
+      timerId = setInterval(() => {
+        if (state[currentIdx].selected !== null) return;
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          playTone("wrong");
+          if (instantFeedback && state[currentIdx].selected === null) {
+            const fb = document.getElementById("feedbackBox");
+            fb.className = "feedback-box bad";
+            fb.textContent = "⏰ انتهى الوقت! الإجابة الصحيحة هي: " + QUESTIONS[currentIdx].opts[QUESTIONS[currentIdx].ans];
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById("timerVal");
+      el.textContent = timeLeft + "s";
+      if (timeLeft <= 8) el.classList.add("danger");
+      else el.classList.remove("danger");
+    }
+
+    function renderQuestion() {
+      const qObj = QUESTIONS[currentIdx];
+      const qState = state[currentIdx];
+
+      document.getElementById("quizStage").style.display = "block";
+      document.getElementById("resultCard").style.display = "none";
+      document.getElementById("navigatorSection").style.display = "block";
+
+      document.getElementById("qCounter").textContent = `${currentIdx + 1} / ${QUESTIONS.length}`;
+      document.getElementById("scoreVal").textContent = score;
+      document.getElementById("streakVal").textContent = `${streak} 🔥`;
+      document.getElementById("progressBar").style.width = `${((currentIdx + 1) / QUESTIONS.length) * 100}%`;
+
+      document.getElementById("qBadge").textContent = `سؤال ${qObj.id} — ${qObj.topic}`;
+      document.getElementById("questionText").textContent = qObj.q;
+
+      const hintBox = document.getElementById("hintBox");
+      if (qState.hintUsed) {
+        hintBox.style.display = "block";
+        hintBox.textContent = "💡 تلميح: " + qObj.hint;
+      } else {
+        hintBox.style.display = "none";
+      }
+
+      document.getElementById("fiftyBtn").disabled = qState.fiftyUsed || qState.selected !== null;
+      document.getElementById("hintBtn").disabled = qState.hintUsed || qState.selected !== null;
+
+      const optGrid = document.getElementById("optionsGrid");
+      optGrid.innerHTML = "";
+
+      qObj.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = optText;
+
+        if (qState.eliminated.includes(idx)) {
+          btn.classList.add("eliminated");
+          btn.disabled = true;
+        }
+
+        if (qState.selected !== null) {
+          btn.disabled = true;
+          if (instantFeedback) {
+            if (idx === qObj.ans) btn.classList.add("correct");
+            else if (idx === qState.selected) btn.classList.add("wrong");
+          } else if (idx === qState.selected) {
+            btn.classList.add("selected");
+          }
+        }
+
+        btn.addEventListener("click", () => handleSelect(idx));
+        optGrid.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback-box";
+      fb.textContent = "";
+
+      if (qState.selected !== null && instantFeedback) {
+        if (qState.selected === qObj.ans) {
+          fb.className = "feedback-box ok";
+          fb.textContent = "✅ إجابة صحيحة! أحسنت.";
+        } else {
+          fb.className = "feedback-box bad";
+          fb.textContent = "❌ إجابة غير صحيحة. الصحيحة هي: " + qObj.opts[qObj.ans];
+        }
+      }
+
+      document.getElementById("prevBtn").disabled = currentIdx === 0;
+      document.getElementById("nextBtn").textContent = currentIdx === QUESTIONS.length - 1 ? "عرض النتيجة 🏁" : "التالي ➡️";
+
+      renderNavigator();
+      startTimer();
+    }
+
+    function handleSelect(choiceIdx) {
+      const qObj = QUESTIONS[currentIdx];
+      const qState = state[currentIdx];
+      if (qState.selected !== null) return;
+
+      qState.selected = choiceIdx;
+      const isCorrect = choiceIdx === qObj.ans;
+
+      if (isCorrect) {
+        const pts = 10 + Math.max(0, Math.floor(timeLeft / 5)) + (streak * 2);
+        qState.pointsEarned = pts;
+        score += pts;
+        streak += 1;
+        playTone("correct");
+      } else {
+        qState.pointsEarned = 0;
+        streak = 0;
+        playTone("wrong");
+      }
+
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      const dotsWrap = document.getElementById("qDots");
+      dotsWrap.innerHTML = "";
+      QUESTIONS.forEach((q, i) => {
+        const dot = document.createElement("button");
+        dot.className = "q-dot";
+        dot.textContent = q.id;
+        if (i === currentIdx) dot.classList.add("active");
+        const st = state[i];
+        if (st.selected !== null) {
+          if (instantFeedback) {
+            dot.classList.add(st.selected === q.ans ? "ans-correct" : "ans-wrong");
+          } else {
+            dot.classList.add("ans-picked");
+          }
+        }
+        dot.addEventListener("click", () => {
+          playTone("click");
+          currentIdx = i;
+          renderQuestion();
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function showResults() {
+      clearInterval(timerId);
+      document.getElementById("quizStage").style.display = "none";
+      document.getElementById("navigatorSection").style.display = "none";
+      const resCard = document.getElementById("resultCard");
+      resCard.style.display = "block";
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let skippedCount = 0;
+
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
+
+      QUESTIONS.forEach((q, i) => {
+        const st = state[i];
+        const item = document.createElement("div");
+        item.className = "review-item";
+        let statusLine = "";
+
+        if (st.selected === null) {
+          skippedCount++;
+          statusLine = `لم تُجب — الصحيحة: <strong>${q.opts[q.ans]}</strong>`;
+        } else if (st.selected === q.ans) {
+          correctCount++;
+          item.classList.add("is-ok");
+          statusLine = `إجابتك: <strong>${q.opts[st.selected]}</strong> (صحيحة)`;
+        } else {
+          wrongCount++;
+          item.classList.add("is-bad");
+          statusLine = `إجابتك: ${q.opts[st.selected]} — الصحيحة: <strong>${q.opts[q.ans]}</strong>`;
+        }
+
+        item.innerHTML = `<div><strong>${q.id}. ${q.q}</strong></div><div style="margin-top:4px; color:#cbd5e1;">${statusLine}</div>`;
+        list.appendChild(item);
+      });
+
+      document.getElementById("finalScoreText").textContent = `${score} نقطة`;
+      document.getElementById("finalStatsText").textContent =
+        `الإجابات الصحيحة: ${correctCount} من ${QUESTIONS.length} | خاطئة: ${wrongCount} | غير مجاب: ${skippedCount}`;
+    }
+
+    function resetAll() {
+      clearInterval(timerId);
+      currentIdx = 0;
+      score = 0;
+      streak = 0;
+      for (let i = 0; i < state.length; i++) {
+        state[i] = { selected: null, eliminated: [], hintUsed: false, fiftyUsed: false, pointsEarned: 0 };
+      }
+      renderQuestion();
+    }
+
+    // Event Listeners
+    document.getElementById("fiftyBtn").addEventListener("click", () => {
+      const qObj = QUESTIONS[currentIdx];
+      const qState = state[currentIdx];
+      if (qState.fiftyUsed || qState.selected !== null) return;
+      const wrongIndices = qObj.opts.map((_, idx) => idx).filter(idx => idx !== qObj.ans);
+      // Shuffle wrong indices and remove 2
+      for (let i = wrongIndices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [wrongIndices[i], wrongIndices[j]] = [wrongIndices[j], wrongIndices[i]];
+      }
+      qState.eliminated = wrongIndices.slice(0, 2);
+      qState.fiftyUsed = true;
+      playTone("click");
+      renderQuestion();
+    });
+
+    document.getElementById("hintBtn").addEventListener("click", () => {
+      const qState = state[currentIdx];
+      if (qState.hintUsed || qState.selected !== null) return;
+      qState.hintUsed = true;
+      playTone("click");
+      renderQuestion();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        playTone("click");
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      playTone("click");
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    document.getElementById("finishBtn").addEventListener("click", showResults);
+    document.getElementById("playAgainBtn").addEventListener("click", resetAll);
+    document.getElementById("restartBtn").addEventListener("click", resetAll);
+
+    document.getElementById("toggleModeBtn").addEventListener("click", (e) => {
+      instantFeedback = !instantFeedback;
+      e.target.textContent = instantFeedback ? "وضع: مراجعة فورية" : "وضع: اختبار نهائي";
+      renderQuestion();
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "🔊 الصوت: يعمل" : "🔇 الصوت: مكتوم";
+    });
+
+    // Export clean HTML source
+    const modal = document.getElementById("codeModal");
+    const codeArea = document.getElementById("codeTextarea");
+    document.getElementById("codeModalBtn").addEventListener("click", () => {
+      codeArea.value = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      modal.classList.add("open");
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("copyCodeBtn").addEventListener("click", () => {
+      codeArea.select();
+      document.execCommand("copy");
+      const btn = document.getElementById("copyCodeBtn");
+      const prev = btn.textContent;
+      btn.textContent = "✅ تم النسخ!";
+      setTimeout(() => (btn.textContent = prev), 1500);
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
